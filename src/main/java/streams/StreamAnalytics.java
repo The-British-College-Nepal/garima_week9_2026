@@ -9,32 +9,17 @@ import java.util.stream.Stream;
 
 /**
  * Functional Stream pipelines for Student analytics and numeric streams.
- *
- * Task 1 (Issue #1): Complete Question 1 methods (filter, map, sorted, average).
- * Task 2 (Issue #2): Complete Question 2 methods (IntStream cubes, random unique stream).
- *
- * @author mdixon (adapted for SSD 2026 by Sudan Pudasaini)
  */
 public class StreamAnalytics {
 
-    /**
-     * Question 1.2: Returns students with grade strictly greater than StreamConfig.GRADE_THRESHOLD.
-     *
-     * @param students list of students
-     * @return filtered list of high-scoring students
-     */
+    // Task 1: Returns students with grades above the threshold.
     public List<Student> getHighScoringStudents(List<Student> students) {
         return students.stream()
                 .filter(s -> s.getGrade() > StreamConfig.GRADE_THRESHOLD)
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Question 1.3: Returns student names converted to UPPERCASE and sorted alphabetically.
-     *
-     * @param students list of students
-     * @return sorted uppercase names
-     */
+    // Task 1: Returns uppercase student names in alphabetical order.
     public List<String> getUpperCaseSortedNames(List<Student> students) {
         return students.stream()
                 .map(s -> s.getName().toUpperCase())
@@ -42,12 +27,7 @@ public class StreamAnalytics {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Question 1.4: Computes the average grade across all students (0.0 if empty).
-     *
-     * @param students list of students
-     * @return average grade
-     */
+    // Task 1: Calculates the average grade.
     public double getAverageGrade(List<Student> students) {
         return students.stream()
                 .mapToDouble(Student::getGrade)
@@ -55,25 +35,20 @@ public class StreamAnalytics {
                 .orElse(0.0);
     }
 
-    /**
-     * Question 2.1: Computes cubes (n * n * n) for integers in [startInclusive, endInclusive].
-     *
-     * @param startInclusive start value (e.g. 90)
-     * @param endInclusive end value (e.g. 100)
-     * @return list of cubes
-     */
+    // Task 2: Returns cubes of all integers in the inclusive range.
     public List<Integer> getCubesInRange(int startInclusive, int endInclusive) {
-        return Collections.emptyList();
+        return IntStream.rangeClosed(startInclusive, endInclusive)
+                .map(n -> n * n * n)
+                .boxed()
+                .collect(Collectors.toList());
     }
 
-    /**
-     * Question 2.3: Generates 'count' random integers in range 1..5 with duplicates removed.
-     * IMPORTANT: Apply limit(count) BEFORE distinct()!
-     *
-     * @param count number of random draws before deduplication
-     * @return list of unique random numbers in [1, 5]
-     */
+    // Task 2: Generates random integers from 1 to 5 and removes duplicates.
     public List<Integer> generateUniqueRandoms(int count) {
-        return Collections.emptyList();
+        return Stream.generate(Math::random)
+                .map(n -> (int) (n * 5 + 1))
+                .limit(count)
+                .distinct()
+                .collect(Collectors.toList());
     }
 }
