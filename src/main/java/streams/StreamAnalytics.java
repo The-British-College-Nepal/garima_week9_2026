@@ -1,3 +1,4 @@
+
 package streams;
 
 import java.util.Collections;
@@ -23,8 +24,9 @@ public class StreamAnalytics {
      * @return filtered list of high-scoring students
      */
     public List<Student> getHighScoringStudents(List<Student> students) {
-        // TODO (Issue #1): Use students.stream().filter(s -> s.getGrade() > StreamConfig.GRADE_THRESHOLD)...
-        return Collections.emptyList();
+        return students.stream()
+                .filter(s -> s.getGrade() > StreamConfig.GRADE_THRESHOLD)
+                .collect(Collectors.toList());
     }
 
     /**
@@ -34,8 +36,10 @@ public class StreamAnalytics {
      * @return sorted uppercase names
      */
     public List<String> getUpperCaseSortedNames(List<Student> students) {
-        // TODO (Issue #1): Use .stream().map(s -> s.getName().toUpperCase()).sorted().collect(Collectors.toList())
-        return Collections.emptyList();
+        return students.stream()
+                .map(s -> s.getName().toUpperCase())
+                .sorted()
+                .collect(Collectors.toList());
     }
 
     /**
@@ -45,19 +49,20 @@ public class StreamAnalytics {
      * @return average grade
      */
     public double getAverageGrade(List<Student> students) {
-        // TODO (Issue #1): Use .stream().mapToDouble(Student::getGrade).average().orElse(0.0)
-        return 0.0;
+        return students.stream()
+                .mapToDouble(Student::getGrade)
+                .average()
+                .orElse(0.0);
     }
 
     /**
      * Question 2.1: Computes cubes (n * n * n) for integers in [startInclusive, endInclusive].
      *
      * @param startInclusive start value (e.g. 90)
-     * @param endInclusive   end value (e.g. 100)
+     * @param endInclusive end value (e.g. 100)
      * @return list of cubes
      */
     public List<Integer> getCubesInRange(int startInclusive, int endInclusive) {
-        // TODO (Issue #2): Use IntStream.rangeClosed(startInclusive, endInclusive).map(n -> n * n * n).boxed()...
         return Collections.emptyList();
     }
 
@@ -69,7 +74,6 @@ public class StreamAnalytics {
      * @return list of unique random numbers in [1, 5]
      */
     public List<Integer> generateUniqueRandoms(int count) {
-        // TODO (Issue #2): Use Stream.generate(Math::random).map(n -> (int)(n * 5 + 1)).limit(count).distinct()...
         return Collections.emptyList();
     }
 }
